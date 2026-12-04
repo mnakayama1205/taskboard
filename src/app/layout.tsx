@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "タスクボード",
+  title: "TaskBoard",
   description: "カンバン方式のタスク管理アプリ",
 };
 
