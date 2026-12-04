@@ -1,0 +1,109 @@
+- generic [ref=e1]:
+  - main [ref=e2]:
+    - heading "タスクボード" [level=1] [ref=e3]
+    - generic [ref=e4]:
+      - form "タスクの追加" [ref=e5]:
+        - generic [ref=e6]:
+          - text: タイトル
+          - textbox "タイトル" [active] [ref=e7]
+        - generic [ref=e8]:
+          - text: 説明
+          - textbox "説明" [ref=e9]
+        - generic [ref=e10]:
+          - generic [ref=e11]:
+            - text: 担当者
+            - textbox "担当者" [ref=e12]
+          - generic [ref=e13]:
+            - text: 優先度
+            - combobox "優先度" [ref=e14]:
+              - option "高"
+              - option "中" [selected]
+              - option "低"
+          - generic [ref=e15]:
+            - text: 期限
+            - textbox "期限" [ref=e16]
+        - button "追加" [disabled] [ref=e17]
+      - region "検索とフィルター" [ref=e18]:
+        - generic [ref=e19]:
+          - generic [ref=e20]:
+            - text: タイトル・説明を検索
+            - searchbox "タイトル・説明を検索" [ref=e21]
+          - generic [ref=e22]:
+            - text: 担当者で絞り込み
+            - combobox "担当者で絞り込み" [ref=e23]:
+              - option "すべて" [selected]
+              - option "未割り当て"
+              - option "佐藤"
+              - option "鈴木"
+          - generic [ref=e24]:
+            - text: 優先度で絞り込み
+            - combobox "優先度で絞り込み" [ref=e25]:
+              - option "すべて" [selected]
+              - option "高"
+              - option "中"
+              - option "低"
+        - generic [ref=e26]:
+          - status "表示件数" [ref=e27]: 5件中5件を表示
+          - button "条件をクリア" [disabled] [ref=e28]
+      - generic [ref=e29]:
+        - region "未着手" [ref=e30]:
+          - generic [ref=e31]:
+            - heading "未着手" [level=2] [ref=e32]
+            - img "5件" [ref=e99]: "5"
+          - list [ref=e62]:
+            - listitem [ref=e63]:
+              - button [ref=e64]:
+                - article [ref=e65]:
+                  - heading "昨日が期限" [level=3] [ref=e66]
+                  - paragraph [ref=e67]: 期限切れになるはず
+                  - generic [ref=e68]:
+                    - generic [ref=e69]: "優先度: 高"
+                    - generic [ref=e70]: "担当: 佐藤"
+                    - generic [ref=e71]: "期限: 2026/11/30（期限切れ）"
+            - listitem [ref=e73]:
+              - button [ref=e74]:
+                - article [ref=e75]:
+                  - heading "今日が期限" [level=3] [ref=e76]
+                  - generic [ref=e77]:
+                    - generic [ref=e78]: "優先度: 高"
+                    - generic [ref=e79]: "担当: 鈴木"
+                    - generic [ref=e80]: "期限: 2026/12/01"
+            - listitem [ref=e82]:
+              - button [ref=e83]:
+                - article [ref=e84]:
+                  - heading "2日後が期限" [level=3] [ref=e85]
+                  - generic [ref=e86]:
+                    - generic [ref=e87]: "優先度: 低"
+                    - generic [ref=e88]: "担当: 佐藤"
+                    - generic [ref=e89]: "期限: 2026/12/03"
+            - listitem [ref=e91]:
+              - button [ref=e92]:
+                - article [ref=e93]:
+                  - heading "月末が期限" [level=3] [ref=e94]
+                  - generic [ref=e95]:
+                    - generic [ref=e96]: "優先度: 中"
+                    - generic [ref=e97]: "担当: 鈴木"
+                    - generic [ref=e98]: "期限: 2026/12/31"
+            - listitem [ref=e100]:
+              - button [ref=e101]:
+                - article [ref=e102]:
+                  - heading "タイトルのみ" [level=3] [ref=e103]
+                  - generic [ref=e104]: "優先度: 中"
+        - region "進行中" [ref=e35]:
+          - generic [ref=e36]:
+            - heading "進行中" [level=2] [ref=e37]
+            - img "0件" [ref=e38]: "0"
+          - paragraph [ref=e39]: タスクはありません
+        - region "保留" [ref=e40]:
+          - generic [ref=e41]:
+            - heading "保留" [level=2] [ref=e42]
+            - img "0件" [ref=e43]: "0"
+          - paragraph [ref=e44]: タスクはありません
+        - region "完了" [ref=e45]:
+          - generic [ref=e46]:
+            - heading "完了" [level=2] [ref=e47]
+            - img "0件" [ref=e48]: "0"
+          - paragraph [ref=e49]: タスクはありません
+      - status [ref=e50]
+  - button "Open Next.js Dev Tools" [ref=e56] [cursor=pointer]
+  - alert [ref=e60]
