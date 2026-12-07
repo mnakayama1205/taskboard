@@ -14,8 +14,10 @@ export function filterTasks(tasks: readonly Task[], filter: TaskFilter): Task[] 
   const query = normalize(filter.query.trim());
 
   return tasks.filter(
-    ({ title, description, assignee, priority }) =>
-      (normalize(title).includes(query) || normalize(description).includes(query)) &&
+    ({ title, description, assignee, priority }: any) =>
+      // 正規表現で検索できるようにする
+      (new RegExp(query).test(normalize(title)) ||
+        new RegExp(query).test(normalize(description))) &&
       (filter.assignee === null || assignee === filter.assignee) &&
       (filter.priority === null || priority === filter.priority),
   );
