@@ -6,9 +6,11 @@ import type { Task } from "@/types/task";
 type ColumnProps = {
   column: ColumnDefinition;
   tasks: Task[];
+  today: string;
+  emptyMessage: string;
 };
 
-export function Column({ column, tasks }: ColumnProps) {
+export function Column({ column, tasks, today, emptyMessage }: ColumnProps) {
   const { setNodeRef, isOver } = useDroppable({ id: column.status });
 
   return (
@@ -30,12 +32,12 @@ export function Column({ column, tasks }: ColumnProps) {
         </span>
       </header>
       {tasks.length === 0 ? (
-        <p className="px-1 text-sm text-slate-600">タスクはありません</p>
+        <p className="px-1 text-sm text-slate-600">{emptyMessage}</p>
       ) : (
         <ul className="flex flex-col gap-2">
           {tasks.map((task) => (
             <li key={task.id}>
-              <DraggableTaskCard task={task} />
+              <DraggableTaskCard task={task} today={today} />
             </li>
           ))}
         </ul>

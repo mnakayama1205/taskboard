@@ -23,10 +23,12 @@ import type { Task, TaskStatus } from "@/types/task";
 
 type BoardProps = {
   tasks: Task[];
+  today: string;
+  emptyMessage: string;
   onMove: (taskId: string, status: TaskStatus) => void;
 };
 
-export function Board({ tasks, onMove }: BoardProps) {
+export function Board({ tasks, today, emptyMessage, onMove }: BoardProps) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const activeTask = tasks.find((task) => task.id === activeId);
 
@@ -61,11 +63,13 @@ export function Board({ tasks, onMove }: BoardProps) {
             key={column.status}
             column={column}
             tasks={getTasksByStatus(tasks, column.status)}
+            today={today}
+            emptyMessage={emptyMessage}
           />
         ))}
       </div>
       <DragOverlay dropAnimation={null}>
-        {activeTask && <TaskCard task={activeTask} />}
+        {activeTask && <TaskCard task={activeTask} today={today} />}
       </DragOverlay>
     </DndContext>
   );
