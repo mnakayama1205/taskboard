@@ -1,0 +1,22 @@
+name: Claude PR Review
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{  secrets.ANTHROPIC_API_KEY }}
+            このPRをレビューして、バグ・セキュリティ・
+            パフォーマンスの観点で気になる点を
+            箇条書きで指摘してください。
