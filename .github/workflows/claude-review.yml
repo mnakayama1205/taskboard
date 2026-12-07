@@ -6,6 +6,9 @@ on:
 jobs:
   review:
     runs-on: ubuntu-latest
+    concurrency:
+      group: claude-${{ github.event.pull_request.number || github.envent.issue.number }}
+      cancel-in-group: true
     permissions:
       pull-requests: write
       contents: read
