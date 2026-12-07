@@ -6,7 +6,6 @@ import { TaskFilterBar } from "@/components/task/TaskFilterBar";
 import { useTasks } from "@/hooks/useTasks";
 import { useToday } from "@/hooks/useToday";
 import { getAssignees, isFilterActive } from "@/lib/filter";
-abc
 
 export function Taskboard() {
   const { tasks, visibleTasks, saveFailed, filter, setFilter, addTask, moveTask } =
